@@ -32,6 +32,20 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Download German TTS audio clips (Release audio-v1)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p public/audio/artico-course/v1 /tmp/audio-release
+          gh release download audio-v1 -R "${{ github.repository }}" --dir /tmp/audio-release --pattern 'audio-clips-*.tar'
+          for f in /tmp/audio-release/audio-clips-*.tar; do
+            tar -xf "$f" -C public/audio/artico-course/v1
+          done
+          rm -rf /tmp/audio-release
+          COUNT=$(find public/audio/artico-course/v1/clips -type f | wc -l)
+          echo "Extracted $COUNT German audio clips"
+          test "$COUNT" -gt 10000
+
       - name: Build production bundle for GitHub Pages
         env:
           VITE_BASE: /deutsch-saathi/
