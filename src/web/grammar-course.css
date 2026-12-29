@@ -1,0 +1,60 @@
+/* Grammar course — clean Artico vertical list & level pills. */
+.gm-levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.gm-level-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--path-hairline);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 680;
+  text-decoration: none;
+  transition: background-color var(--path-ease), border-color var(--path-ease), color var(--path-ease);
+}
+.gm-level-pill:hover {
+  border-color: var(--brand);
+  color: var(--path-link);
+}
+.gm-level-pill.is-active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
+}
+.gm-bridge {
+  padding: 20px 22px;
+  border-radius: var(--path-radius);
+  background: var(--surface);
+  border: 1px solid var(--path-hairline);
+  box-shadow: var(--path-shadow);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.gm-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.gm-back-link:hover {
+  color: var(--path-link);
+}
+.gm-support {
+  margin: 5px 0 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+}

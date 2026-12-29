@@ -1,0 +1,20 @@
+{
+  "source": "Generated original illustration sheet, extracted into ten complete, uncropped, caption-free panels",
+  "card_size": [
+    608,
+    384
+  ],
+  "terms": [
+    "leave work",
+    "work from home",
+    "overtime",
+    "school",
+    "do homework",
+    "homework",
+    "have a break",
+    "leave the house",
+    "go home",
+    "buy groceries"
+  ],
+  "note": "The compositions were generated together as a 2x5 sheet and were then cropped into standalone scene images. Because each panel was initially portrait-oriented, the standalone scene is centered on a landscape white canvas to preserve the meaningful action, not regenerated as a true full-bleed landscape illustration."
+}

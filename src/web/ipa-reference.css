@@ -1,0 +1,250 @@
+/* Isolated sounds and complete words are independent playback targets. */
+.ipa-reference {
+  --ipa-blue: #285bcc;
+  --ipa-heading: #0641a7;
+  --ipa-green: #14734f;
+  --ipa-line: #e0e6e9;
+  width: 100%;
+  max-width: 1100px;
+  margin: 4px auto 25px;
+}
+.ipa-chart-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(28px, 5vw, 70px);
+  align-items: start;
+}
+.ipa-chart-right { min-width: 0; display: flex; flex-direction: column; gap: 42px; }
+.ipa-table-section { min-width: 0; margin: 0; }
+.ipa-reference .ipa-table-heading {
+  margin: 0 0 12px;
+  text-align: left;
+  font-size: 22px;
+  font-weight: 680;
+  line-height: 1.3;
+  color: var(--ink, #25383a);
+}
+.ipa-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--ipa-line);
+}
+.ipa-reference .ipa-table {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  border-collapse: collapse;
+  border-spacing: 0;
+  table-layout: fixed;
+  margin: 0;
+  font: inherit;
+  color: var(--ink, #25383a);
+}
+.ipa-table th, .ipa-table td { padding: 3px 10px; }
+.ipa-table thead th {
+  padding: 11px 22px;
+  background: #f2f5f5;
+  color: #506066;
+  font-size: 13px;
+  font-weight: 650;
+  text-align: left;
+  line-height: 1.3;
+}
+.ipa-table tr > :first-child {
+  width: 106px;
+  border-right: 1px solid var(--ipa-line);
+}
+.ipa-table tbody tr { border-top: 1px solid var(--ipa-line); }
+.ipa-table .ipa-symbol-cell, .ipa-table .ipa-word {
+  vertical-align: middle;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.ipa-examples {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 4px;
+}
+.ipa-reference .ipa-example,
+.ipa-reference .ipa-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 4px 10px;
+  min-height: 40px;
+  min-width: 44px;
+  font: inherit;
+  white-space: nowrap;
+  background: transparent;
+  color: var(--ink, #25383a);
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.ipa-table .ipa-play {
+  width: 100%;
+  justify-content: flex-start;
+  gap: 9px;
+  padding-inline: 8px;
+  font-weight: 650;
+  color: var(--ipa-heading);
+}
+.ipa-reference .ipa-play svg,
+.ipa-reference .ipa-example svg { display: block; flex: none; color: var(--ipa-blue); }
+.ipa-reference .ipa-example > span { color: inherit; font-weight: inherit; }
+.ipa-reference .ipa-example mark {
+  color: var(--ipa-green);
+  background: transparent;
+  font-weight: 740;
+  padding: 0;
+}
+@media (min-width: 481px) {
+  .ipa-table .ipa-example { min-width: 76px; justify-content: flex-start; }
+}
+.ipa-reference :is(.ipa-play,.ipa-example):hover,
+.ipa-reference [data-audio="loading"] { background: #eff4fb; }
+.ipa-reference :is(.ipa-play,.ipa-example)[data-audio="playing"] {
+  color: var(--ipa-heading);
+  background: #e4edff;
+}
+.ipa-reference [data-audio="error"] { background: #fff1ed; }
+.ipa-reference button:focus-visible { outline: 2px solid var(--ipa-blue); outline-offset: 0; }
+.ipa-reference .ipa-table .ipa-context-note, .ipa-practice .ipa-context-note { margin: 1px 8px 2px; font-size: 13px; font-weight: 450; color: var(--muted); }
+.ipa-study .ipa-study-hint {
+  margin: 14px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted, #5a6670);
+}
+.ipa-study .ipa-study-hint:first-child { margin: 0 auto 22px; font-size: 14px; }
+.ipa-study-hint + .ipa-study-hint { margin-top: 4px; }
+.ipa-status { min-height: 20px; font-size: 12px; color: var(--muted, #5a6670); margin: 8px 0; }
+.ipa-error { display: block; margin: 0 10px 5px; font-size: 13px; color: #9b4133; }
+.ipa-study .ipa-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* A single larger symbol control anchors each practice example. */
+.ipa-practice { max-width: 740px; }
+.ipa-practice > h2 { margin: 7px 0 9px; }
+.ipa-practice > .ip-context { max-width: 65ch; margin-bottom: 22px; }
+.ipa-focus {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  padding: 26px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.ipa-focus-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 25px; }
+.ipa-focus-top .ip-kicker { font-size: 10px; }
+.ipa-focus .ipa-main-play {
+  gap: 10px;
+  min-width: 100px;
+  text-align: center;
+  font-family: Arial, system-ui, sans-serif;
+  font-size: clamp(42px, 7vw, 62px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ipa-heading);
+}
+.ipa-focus > p { margin: 0; font-size: 13px; line-height: 1.7; text-align: center; color: var(--muted); }
+.ipa-focus .ipa-main-play svg { width: 27px; height: 27px; }
+.ipa-focus .ipa-examples { margin-top: 8px; }
+.ipa-focus .ipa-example { font-size: 18px; }
+.ipa-focus .ipa-instruction { font-size: 12px; }
+.ipa-pick { border-top: 1px solid var(--line); padding-top: 22px; }
+.ipa-pick h3 { margin: 0 0 17px; font-size: 18px; font-weight: 650; }
+.ipa-pick section { margin: 15px 0 20px; }
+.ipa-pick h4 { margin: 0 0 8px; font-size: 12px; color: var(--muted); font-weight: 650; }
+.ipa-symbol-selector { display: flex; flex-wrap: wrap; gap: 7px; }
+.ipa-symbol-selector button {
+  min-width: 58px;
+  min-height: 42px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 620;
+  cursor: pointer;
+}
+.ipa-symbol-selector button:hover:not([aria-pressed="true"]) { border-color: var(--ipa-blue); background: var(--surface-strong); }
+.ipa-symbol-selector button[aria-pressed="true"] { background: var(--ipa-heading); color: #fff; border-color: var(--ipa-heading); }
+.ipa-symbol-selector button:focus-visible { outline: 2px solid var(--ipa-blue); outline-offset: 2px; }
+@media (max-width: 870px) {
+  .ipa-study .ipa-study-hint { max-width: 580px; margin-inline: auto; }
+  .ipa-chart-grid { grid-template-columns: 1fr; row-gap: 32px; max-width: 580px; margin: 0 auto; }
+  .ipa-chart-right { gap: 32px; }
+}
+@media (max-width: 480px) {
+  .ipa-table tr > :first-child { width: 80px; }
+  .ipa-table th, .ipa-table td { padding: 2px 4px; }
+  .ipa-table .ipa-word, .ipa-table .ipa-symbol-cell { font-size: 15px; }
+  .ipa-table thead th { padding: 9px 12px; }
+  .ipa-table .ipa-play, .ipa-table .ipa-example { gap: 2px; padding-inline: 4px; min-height: 44px; }
+  .ipa-table .ipa-play { gap: 5px; }
+  .ipa-table .ipa-play svg { width: 16px; height: 16px; }
+  .ipa-reference .ipa-table-heading { font-size: 20px; }
+  .ipa-focus { padding: 22px 12px; }
+  .ipa-focus-top .ip-kicker { text-align: center; }
+  .ipa-focus .ipa-examples { justify-content: center; }
+  .ipa-symbol-selector button { min-width: 53px; }
+}
+
+/* Browser-local IPA test recordings, never uploaded to Artico. */
+.ipa-test-importer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  font-size: 12px;
+}
+.ipa-test-import-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 35px;
+  padding: 6px 10px;
+  border: 1px solid #b9cbd8;
+  border-radius: 7px;
+  background: #f4f9fe;
+  color: #084997;
+  cursor: pointer;
+  font-weight: 600;
+  overflow: hidden;
+}
+.ipa-test-import-button:hover { background: #eaf4ff; }
+.ipa-test-import-button:focus-within { outline: 2px solid #0777b9; outline-offset: 2px; }
+.ipa-test-import-button input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.ipa-reference .ipa-test-reset {
+  background: transparent;
+  border: 0;
+  color: #607080;
+  text-decoration: underline;
+  font-size: 12px;
+  cursor: pointer;
+}

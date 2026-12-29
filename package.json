@@ -1,0 +1,27 @@
+{
+  "name": "deutsch-saathi",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "validate": "node scripts/validate-content.mjs",
+    "test": "node scripts/validate-content.mjs && node scripts/compile-course.mjs && node scripts/validate-social-fluency.mjs --strict-style && node scripts/validate-german-grammar.mjs --strict-style && node scripts/validate-german-vocabulary.mjs --strict-style && node scripts/validate-exam-content.mjs --strict-style && node scripts/validate-exam-shadowing.mjs --strict-style",
+    "audio": "node scripts/generate-audio.mjs",
+    "ingest": "node scripts/ingest-textbook.mjs",
+    "predev": "node scripts/compile-course.mjs",
+    "prebuild": "node scripts/compile-course.mjs",
+    "compile": "node scripts/compile-course.mjs"
+  },
+  "dependencies": {
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.0.3",
+    "vite": "8.1.5"
+  }
+}

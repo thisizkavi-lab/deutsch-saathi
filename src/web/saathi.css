@@ -1,0 +1,40 @@
+/* saathi overrides on top of the Artico design system. Keep this file small. */
+
+/* Theory/guide text is authored with paragraph breaks and "• " bullets. */
+.ar-guide-body,
+.ar-guide-note,
+.sz-paragraph,
+.ar-scenario-prompt,
+.sfv5-page [class*='quiz'] [class*='prompt'] { white-space: pre-line; }
+
+/* der / die / das colour code (used in German vocabulary labels). */
+:root { --saathi-der: #2f6db5; --saathi-die: #c0394f; --saathi-das: #2f8a4c; }
+
+/* Meaning line inside the blue "you" chat bubble: keep it readable on blue. */
+.ar-spatial-pill.is-you.is-primary .ar-spatial-meaning,
+.ar-spatial-pill.is-you.is-primary .ar-spatial-meaning * { color: rgba(255, 255, 255, 0.86) !important; }
+
+/* German ABC play-through (replaces the English sing-along video). */
+.saathi-abc-frame { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 28px 18px; background: linear-gradient(160deg, #fdf8ec, #eef4fb); aspect-ratio: 16 / 9; }
+.saathi-abc-big { font-size: clamp(56px, 10vw, 104px); font-weight: 700; line-height: 1; color: #1f3b63; display: flex; align-items: baseline; gap: 14px; }
+.saathi-abc-big small { font-size: .55em; color: #5f7896; font-weight: 600; }
+.saathi-abc-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 640px; }
+.saathi-abc-row span { min-width: 28px; padding: 4px 6px; border-radius: 8px; background: rgba(255,255,255,.75); font-weight: 600; color: #6b7a8c; text-align: center; transition: background .15s, color .15s; }
+.saathi-abc-row span[data-done] { color: #9aa6b4; }
+.saathi-abc-row span[data-on] { background: #2563eb; color: #fff; }
+.saathi-abc-actions { display: flex; align-items: center; gap: 14px; font-size: 14px; }
+.saathi-abc-play { min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: #2563eb; color: #fff; font-weight: 700; cursor: pointer; }
+.saathi-letter-hint { margin-left: 10px; color: #6b7a8c; font-weight: 500; }
+
+/* German tongue twisters: a meaning card stands where Artico shows an illustration. */
+.saathi-twister-meaning { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 160px; max-width: 520px; margin: 0 auto; padding: 22px 26px; border-radius: 22px; background: linear-gradient(160deg, #fff3f6, #f1f5ff); text-align: center; }
+.saathi-twister-meaning p { margin: 0; font-size: 17px; line-height: 1.55; color: #3c4656; }
+.saathi-twister-target { font-size: 13px; font-weight: 800; letter-spacing: .08em; color: #c0394f; }
+.saathi-twister-gloss { margin: -4px 0 10px; color: #5d6878; font-size: 15px; }
+
+/* German headwords: article colour code + plural. */
+.saathi-art { font-weight: 800; }
+.saathi-art-der { color: var(--saathi-der); }
+.saathi-art-die { color: var(--saathi-die); }
+.saathi-art-das { color: var(--saathi-das); }
+.saathi-plural { display: block; margin-top: 2px; font-size: .72em; font-weight: 500; color: #7a8594; }

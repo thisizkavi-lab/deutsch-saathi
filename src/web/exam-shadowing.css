@@ -1,0 +1,296 @@
+/* Exam Core Course Shadowing Practice — Artico-faithful theme-aware styling. */
+
+.ex-shadow {
+  --ip-blue: var(--brand);
+  --ip-blue-soft: color-mix(in srgb, var(--brand) 12%, var(--surface));
+  --vpr-copy: var(--ink);
+  --vpr-muted: var(--muted);
+  --vpr-rule: var(--path-hairline);
+  --vpr-sheet: var(--surface);
+  --vpr-media: var(--paper);
+  --vpr-link: var(--brand);
+  --vpr-selected: color-mix(in srgb, var(--brand) 10%, var(--surface));
+  --vpr-action: var(--brand);
+  --vpr-on-action: var(--on-brand);
+  --ar-study-line: var(--path-hairline);
+  margin-top: 20px;
+}
+
+.ex-shadow-sections {
+  display: grid;
+  gap: 24px;
+}
+
+.ex-shadow-section {
+  display: grid;
+  gap: 12px;
+}
+
+.ex-shadow-sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 10px;
+  padding-top: 4px;
+}
+
+.ex-shadow-sec-head h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 740;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.ex-shadow-sec-sub {
+  font-size: 13px;
+  font-weight: 560;
+  color: var(--muted);
+}
+
+.ex-shadow .prac-visual-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 224px), 1fr));
+  gap: 13px;
+}
+
+.ex-shadow-tile .prac-tile-body {
+  align-items: flex-start;
+  padding: 11px 12px 13px;
+  gap: 10px;
+}
+
+.ex-shadow-tile-copy {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.ex-shadow-tile .prac-tile-phrase {
+  font-size: 14.5px;
+  font-weight: 660;
+  line-height: 1.38;
+  color: var(--ink);
+}
+
+.ex-shadow-tile-pl {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ex-shadow-tile-mean {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* Focus Shadowing Session polish + full theme support (Paper/Mist/Sage/Ink/Sand/Lilac) */
+.ex-shadow .prac-focus-wrap {
+  max-width: 700px;
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+}
+
+.ex-shadow .ex-shadow-back-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 6px 2px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 620;
+  color: var(--brand);
+  cursor: pointer;
+}
+
+.ex-shadow .ex-shadow-back-btn:hover {
+  text-decoration: underline;
+}
+
+.ex-shadow .ex-shadow-save {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--path-hairline);
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 620;
+  cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+}
+
+.ex-shadow .ex-shadow-save:hover,
+.ex-shadow .ex-shadow-save.is-saved {
+  border-color: color-mix(in srgb, var(--brand) 48%, var(--path-hairline));
+  background: var(--vpr-selected);
+  color: var(--brand);
+}
+
+.ex-shadow .ex-shadow-save.is-saved svg {
+  fill: currentColor;
+}
+
+.ex-shadow .prac-phrase-body {
+  text-align: center;
+  padding-top: 10px;
+}
+
+.ex-shadow .prac-focus-phrase {
+  text-align: center;
+  font-size: clamp(22px, 3.2vw, 29px) !important;
+  line-height: 1.38 !important;
+  min-height: 0 !important;
+  margin: 4px auto 0 !important;
+  color: var(--ink) !important;
+  text-wrap: balance;
+}
+
+.ex-shadow-focus-pl {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.ex-shadow-focus-mean {
+  margin: 10px auto 0;
+  max-width: 540px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.ex-shadow .prac-audio-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  margin-top: 6px;
+}
+
+.ex-shadow .ar-loop-btn.is-active {
+  border-color: color-mix(in srgb, var(--brand) 55%, var(--path-hairline));
+  background: var(--vpr-selected);
+  color: var(--brand);
+}
+
+.ex-shadow .ar-loop-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 18px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: var(--paper);
+  border: 1px solid var(--path-hairline);
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.ex-shadow .ar-loop-count {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--brand);
+}
+
+.ex-shadow .ar-loop-status label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.ex-shadow .ar-loop-status input[type="checkbox"] {
+  accent-color: var(--brand);
+  width: 15px;
+  height: 15px;
+}
+
+.ex-shadow-audio-err {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.ex-shadow .prac-session-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ex-shadow-complete-next {
+  margin-top: 16px;
+}
+
+/* Theme-aware overrides for Speed popover & voice recording pills in Dark ("Ink") theme */
+.ex-shadow .ar-speed-popover {
+  background: var(--surface);
+  border-color: var(--path-hairline);
+  color: var(--ink);
+}
+
+.ex-shadow .ar-speed-title {
+  color: var(--muted);
+}
+
+.ex-shadow .ar-speed-readout {
+  color: var(--brand);
+}
+
+.ex-shadow .ar-speed-reset,
+.ex-shadow .ar-speed-step,
+.ex-shadow .ar-speed-chip {
+  background: var(--paper);
+  border-color: var(--path-hairline);
+  color: var(--ink);
+}
+
+.ex-shadow .ar-speed-chip.is-selected,
+.ex-shadow .ar-speed-trigger.is-custom,
+.ex-shadow .ar-speed-trigger.is-open {
+  background: var(--vpr-selected);
+  border-color: color-mix(in srgb, var(--brand) 50%, var(--path-hairline));
+  color: var(--brand);
+}
+
+.aw-app[data-theme="ink"] .ex-shadow .prac-cue.is-repeat,
+.aw-app[data-theme="ink"] .ex-shadow .prac-voice-controls .prac-my-voice:not(:disabled) {
+  color: #7ed6bf;
+  background: rgba(34, 96, 74, 0.34);
+  border-color: rgba(126, 214, 191, 0.45);
+}
+
+.aw-app[data-theme="ink"] .ex-shadow .prac-cue.is-record,
+.aw-app[data-theme="ink"] .ex-shadow .prac-voice-controls .prac-record[aria-pressed='true'] {
+  color: #f4a49a;
+  background: rgba(167, 53, 49, 0.28);
+  border-color: rgba(244, 164, 154, 0.45);
+}
+
+.aw-app[data-theme="ink"] .ex-shadow .prac-rate-pill.is-needs-work {
+  --vpr-rating: #f2be7a;
+  --vpr-rating-bg: rgba(217, 130, 43, 0.22);
+}
+
+.aw-app[data-theme="ink"] .ex-shadow .prac-rate-pill.is-comfortable {
+  --vpr-rating: #7ed6bf;
+  --vpr-rating-bg: rgba(44, 117, 84, 0.28);
+}
+
+@media (max-width: 640px) {
+  .ex-shadow .prac-visual-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}

@@ -1,0 +1,310 @@
+@import './study-themes.css';
+
+.aw-app.is-english-pilot,
+html[data-artico-boot],
+.aw-landing {
+  --paper: #fbfaf7;
+  --surface: #ffffff;
+  --ink: #212d3d;
+  --muted: #586474;
+  --line: #e2e6e5;
+  --brand: #285bcc;
+  --surface-strong: #eaf0fc;
+}
+html[data-artico-boot],
+html[data-artico-boot] body,
+.aw-app.is-english-pilot.al-loading {
+  background: var(--paper);
+  color: var(--ink);
+}
+html[data-artico-boot] body {
+  --paper: inherit;
+  --ink: inherit;
+  color-scheme: inherit;
+}
+.aw-app.is-english-pilot.al-loading { display: grid; place-items: center; text-align: center; }
+.aw-app.is-artico-ios > .aw-sidebar { display: none; }
+.is-artico-ios .rl-vertical-lesson.is-locked { cursor: default; }
+.is-artico-ios .rl-vertical-lock { color: var(--muted); justify-self: end; }
+.is-english-pilot .aw-sidebar {
+  width: 204px;
+  flex-basis: 204px;
+  padding: 26px 20px;
+  gap: 22px;
+}
+.is-english-pilot .aw-topbar {
+  height: 60px;
+  flex-basis: 60px;
+  border-bottom: 1px solid var(--line);
+}
+/* Language and profile controls keep their right alignment without the
+   removed storage-status label. */
+.is-english-pilot .aw-topbar > .aw-language {
+  margin-left: auto;
+}
+.is-english-pilot .aw-topbar > .aw-icon-button {
+  margin-left: 0;
+}
+.is-english-pilot .aw-tagline,
+.is-english-pilot .aw-destinations a,
+.is-english-pilot .aw-course-status,
+.is-english-pilot .aw-sync strong,
+.is-english-pilot .aw-sync span,
+.is-english-pilot .aw-topbar p,
+.is-english-pilot .aw-topbar > span,
+.is-english-pilot .aw-mobile-nav a {
+  font-family: inherit;
+}
+.is-english-pilot .aw-destinations .is-active {
+  color: var(--brand);
+}
+.is-english-pilot .aw-my-course {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+.is-english-pilot .aw-course-name {
+  font-size: 16px;
+  line-height: 1.4;
+}
+.is-english-pilot .aw-sync {
+  gap: 12px;
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .is-english-pilot .aw-sidebar {
+    width: 88px;
+    flex-basis: 88px;
+    padding: 23px 10px;
+    align-items: center;
+  }
+  .is-english-pilot .aw-wordmark {
+    font-size: 23px;
+  }
+  .is-english-pilot .aw-destinations {
+    width: 100%;
+  }
+  .is-english-pilot .aw-destinations a {
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px 4px;
+    font-size: 11px;
+  }
+  .is-english-pilot .aw-destinations .aw-icon {
+    margin-right: 0;
+  }
+  .is-english-pilot .aw-tagline,
+  .is-english-pilot .aw-sidebar > .aw-divider,
+  .is-english-pilot .aw-my-course,
+  .is-english-pilot .aw-course-name,
+  .is-english-pilot .aw-course-status,
+  .is-english-pilot .aw-sync strong,
+  .is-english-pilot .aw-sync span {
+    display: none;
+  }
+  .is-english-pilot .aw-sync {
+    padding: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .is-english-pilot .aw-sidebar {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .is-english-pilot .aw-topbar {
+    height: 50px;
+    flex-basis: 50px;
+    padding: 0 18px;
+  }
+  .is-english-pilot .aw-topbar p {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 760px) {
+  .is-english-pilot .aw-mobile-nav { display: flex; flex: 0 0 auto; justify-content: space-around; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--paper); }
+  .is-english-pilot .aw-mobile-nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 48px; min-width: 76px; border-radius: 12px; padding: 8px 16px; font-size: 12px; line-height: 16px; }
+  .is-english-pilot .aw-mobile-nav a.is-active { background: var(--surface-strong); }
+}
+
+/* Shared navigation, course selectors and account settings. */
+.aw-app.is-english-pilot {
+  --path-pad: clamp(24px, 3.5vw, 50px);
+  --path-radius: 22px;
+  --path-gap: clamp(15px, 1.6vw, 22px);
+  --path-width: 1056px;
+  --path-ease: .22s cubic-bezier(.2,.72,.3,1);
+  --path-hairline: #e3e5e8;
+  --path-track: #eeefee;
+  --path-shadow: 0 2px 3px #24324c03, 0 4px 15px #24324c04;
+  --path-link: #244fae;
+  --on-brand: #fff;
+  --path-blue: #eaf0fc;
+  --path-peach: #fcece1;
+  --path-mint: #e4f3ec;
+  --path-yellow: #fff3d6;
+  color: var(--ink);
+}
+.aw-app.is-english-pilot[data-theme="mist"],
+html[data-artico-boot="mist"] {
+  --paper: #f1f5fb;
+  --surface: #f9fbff;
+  --line: #d7e1ef;
+  --path-track: #e0e7f1;
+  --path-blue: #dfe9ff;
+  --path-hairline: #dce4ef;
+  --surface-strong: #dfe8fb;
+}
+.aw-app.is-english-pilot[data-theme="sage"],
+html[data-artico-boot="sage"] {
+  --paper: #f0f6f1;
+  --surface: #fbfdfb;
+  --line: #d7e4d9;
+  --ink: #233b36;
+  --muted: #4e655c;
+  --path-hairline: #dce7df;
+  --path-track: #e1ebe4;
+  --path-mint: #d7eee3;
+  --brand: #1b705e;
+  --path-link: #126151;
+  --surface-strong: #d6ece3;
+}
+.aw-app.is-english-pilot[data-theme="ink"],
+html[data-artico-boot="ink"] {
+  color-scheme: dark;
+  --paper: #171d28;
+  --surface: #222c3a;
+  --ink: #f1f4fb;
+  --muted: #b8c5d8;
+  --line: #39465a;
+  --brand: #adc4ff;
+  --on-brand: #182944;
+  --surface-strong: #2e4163;
+  --path-hairline: #39465a;
+  --path-track: #273244;
+  --path-link: #c2d3ff;
+  --path-shadow: 0 2px 12px #080f1a48;
+  --path-blue: #243956;
+  --path-mint: #213e3a;
+  --path-peach: #42333a;
+  --path-yellow: #3c352b;
+  --path-illustrated-copy: #c8d2e3;
+  --path-mint-ink: #a4ddd0;
+  --path-peach-ink: #fac2af;
+  --path-yellow-ink: #f4d491;
+  --forest: #bbcffa;
+}
+.aw-app.is-english-pilot[data-theme="sand"],
+html[data-artico-boot="sand"] {
+  --paper: #f6eee0;
+  --surface: #fffbf3;
+  --ink: #3b2f25;
+  --muted: #685443;
+  --line: #e6d7c4;
+  --brand: #88492c;
+  --surface-strong: #f4e0ca;
+  --path-hairline: #e7d6c3;
+  --path-track: #efe2d0;
+  --path-link: #763d26;
+  --path-blue: #ebe8df;
+  --path-mint: #e6ebda;
+  --path-peach: #f5dccb;
+  --path-yellow: #f4e5c8;
+}
+.aw-app.is-english-pilot[data-theme="lilac"],
+html[data-artico-boot="lilac"] {
+  --paper: #f4eff9;
+  --surface: #fdfaff;
+  --ink: #332742;
+  --muted: #61526e;
+  --line: #e1d5ee;
+  --brand: #644497;
+  --surface-strong: #ede2f7;
+  --path-hairline: #e5d9ef;
+  --path-track: #eee5f5;
+  --path-link: #593982;
+  --path-blue: #e6e7f9;
+  --path-mint: #e8edf0;
+  --path-peach: #f5e5ef;
+  --path-yellow: #f4e8e0;
+}
+.aw-app.is-english-pilot[data-theme="ink"] .aw-wordmark.artico-wordmark { color: var(--ink); }
+.aw-app.is-english-pilot[data-theme="ink"] .aw-skip { color: var(--paper); }
+.is-english-pilot .aw-topbar .aw-language-thumb { background: var(--brand); }
+.is-english-pilot .aw-topbar .aw-language-option[aria-pressed="true"] { color: var(--on-brand); }
+.is-english-pilot .aw-topbar .aw-language-option:focus-visible { outline-color: var(--brand); }
+.is-english-pilot .aw-topbar .aw-language-toggle { background: var(--path-track); border-color: transparent; }
+.is-english-pilot .aw-topbar .aw-language-option:not([aria-pressed="true"]) { color: var(--muted); }
+.is-english-pilot .aw-topbar .aw-icon-button { color: var(--ink); border-radius: 50%; }
+.is-english-pilot :is(.aw-destinations a, .aw-topbar .aw-icon-button) {
+  transition: background-color var(--path-ease), color var(--path-ease);
+}
+.is-english-pilot .aw-destinations a { border-radius: 14px; font-weight: 580; }
+.is-english-pilot .aw-destinations a:not(.is-active):hover,
+.is-english-pilot .aw-topbar .aw-icon-button:hover { background: var(--path-track); filter: none; }
+.is-english-pilot .aw-destinations .aw-icon { width: 21px; height: 21px; }
+.is-english-pilot .aw-breadcrumbs { color: var(--muted); }
+.is-english-pilot .aw-breadcrumbs [aria-current] { color: var(--ink); }
+.aw-app .path-heading h1 {
+  font: 790 clamp(31px, 3vw, 40px)/1.19 'Hanken Grotesk', sans-serif;
+  letter-spacing: -.039em;
+  text-wrap: balance;
+  color: var(--ink);
+}
+.aw-app .path-heading h1:is(:lang(ne),:lang(ja),:lang(ko),:lang(zh)) {
+  font-family: inherit;
+  font-size: clamp(26px, 2.55vw, 34px);
+  letter-spacing: 0;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.aw-app[data-support-lang=ne] :is(.path-heading,.ah-page,.rl-vertical-page,.ac-tests,.ap-settings) {
+  font-family: 'Hanken Grotesk', Mukta, 'Noto Sans Devanagari', sans-serif;
+}
+.aw-app :is(.ah-card-arrow, .exam-arrow) {
+  display: grid; place-items: center;
+  width: 38px; height: 38px;
+  border-radius: 50%; background: #ffffffc9; color: var(--ink);
+  transition: transform var(--path-ease), background-color var(--path-ease), color var(--path-ease);
+}
+.aw-app :is(.ah-option, .exam-option):is(:hover,:focus-visible) :is(.ah-card-arrow,.exam-arrow) {
+  color: var(--on-brand); background: var(--brand); transform: translateX(2px);
+}
+.aw-app[data-motion=reduced] *, .aw-app[data-motion=reduced] *::before,
+.aw-app[data-motion=reduced] *::after {
+  transition-duration: 0s !important;
+  animation-duration: .01ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+}
+@media(max-width:600px) {
+  .aw-app.is-english-pilot { --path-pad: 18px; --path-radius: 18px; --path-gap: 12px; }
+  .aw-app .path-heading h1 { font-size: clamp(26px, 6.9vw, 32px); }
+  .aw-app .path-heading h1:is(:lang(ne),:lang(ja),:lang(ko),:lang(zh)) { font-size: 24px; }
+  .aw-app :is(.ah-card-arrow, .exam-arrow) { width: 31px; height: 31px; }
+  .aw-app :is(.ah-card-arrow, .exam-arrow) svg { width: 18px; }
+}
+.aw-app[data-motion=reduced] :is(.ah-option,.exam-option):hover,
+.aw-app[data-motion=reduced] :is(.ah-option,.exam-option):hover :is(.ah-card-arrow,.exam-arrow,svg) {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .aw-app :is(.ah-option,.exam-option):hover,
+  .aw-app :is(.ah-option,.exam-option):hover :is(.ah-card-arrow,.exam-arrow,svg) {
+    transform: none; transition: none;
+  }
+}
+
+/* Mobile has a single, thumb-reachable account entry. */
+@media (max-width:760px) {
+  .is-english-pilot .aw-topbar > .aw-account-opener { display: none; }
+  .is-english-pilot .aw-mobile-nav {
+    gap: 4px;
+    padding: 6px max(10px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+  }
+  .is-english-pilot .aw-mobile-nav a {
+    flex: 1 1 0; max-width: 144px; padding: 6px 3px; border-radius: 16px; gap: 3px;
+    color: var(--muted); font-size: 12px; font-weight: 610; min-width: 0; text-align: center;
+  }
+  .is-english-pilot .aw-mobile-nav a.is-active { color: var(--brand); }
+  .is-english-pilot .aw-mobile-nav .aw-icon { width: 22px; height: 22px; }
+}

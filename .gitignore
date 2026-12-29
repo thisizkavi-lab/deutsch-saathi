@@ -1,0 +1,14 @@
+node_modules
+dist
+.env
+.env.*
+# Her textbooks stay local and private
+sources/textbooks/*
+!sources/textbooks/README.md
+sources/extracted/
+.cache/
+# Unreferenced legacy Artico English assets (0 refs in deutsch-saathi; keeps GitHub Pages <1 GB with all 14,266 audio clips)
+public/assets/reading/
+public/assets/alphabet/
+public/assets/toeic/
+public/ted-cast-sheets/
