@@ -7,6 +7,8 @@ sources/textbooks/*
 !sources/textbooks/README.md
 sources/extracted/
 .cache/
+# Audio clips ship via GitHub Release audio-v1 (fetched in deploy-pages.yml) to keep git history fast
+public/audio/artico-course/v1/clips/
 # Unreferenced legacy Artico English assets (0 refs in deutsch-saathi; keeps GitHub Pages <1 GB with all 14,266 audio clips)
 public/assets/reading/
 public/assets/alphabet/
