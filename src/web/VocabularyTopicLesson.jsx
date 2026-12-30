@@ -16,7 +16,7 @@ import { vocabularyStudyPlan } from './vocabularyStudyInventory'
 import { vocabularyEditorialNote, vocabularyStudyGloss, vocabularyStudyGroupGermanTitle, vocabularyStudyGroupTitle } from './vocabularyStudyLocale'
 import { timeStudyDuration, timeStudyNote, timeStudySceneNote } from './vocabularyTimeSupport'
 import { vocabularyOpinionNote } from './vocabularyOpinionSupport'
-import { vocabularyStudyAction, vocabularyStudyActionGloss, vocabularyStudyNote, vocabularyStudyObject, vocabularyStudyObjectCovers } from './vocabularyStudyGrouping'
+import { vocabularyStudyNote, vocabularyStudyObject, vocabularyStudyObjectCovers } from './vocabularyStudyGrouping'
 import { countryPracticeGroups } from './vocabularyCountryPractice'
 import { numberGroups } from './vocabularyLesson02'
 import Glyph from './Glyph'
@@ -30,8 +30,6 @@ const lessons = new Map(organized.lessons.map(lesson => [lesson.sourceLesson, le
 const VocabularySharingStudy = lazy(() => import('./VocabularySharingStudy'))
 const VocabularyHouseStudy = lazy(() => import('./VocabularyHouseStudy'))
 const VocabularyNeighborhoodStudy = lazy(() => import('./VocabularyNeighborhoodStudy'))
-const VocabularyChoreArtwork = lazy(() => import('./VocabularyChoreScene').then(module => ({ default: module.VocabularyChoreArtwork })))
-const VocabularyActionCardArt = lazy(() => import('./VocabularyActionExample').then(module => ({ default: module.VocabularyActionCardArt })))
 const VocabularyFamilyStudy = lazy(() => import('./VocabularyFamilyStudy'))
 const VocabularyBodyStudy = lazy(() => import('./VocabularyBodyStudy'))
 
@@ -183,7 +181,6 @@ function Visual({ visual, practice, japanese, still }) {
   if (visual?.type === 'number-cue') {
     return <span className="vsc-number-tile" aria-hidden="true">{visual.cue}</span>
   }
-  if (visual?.type === 'chore-action') return <VocabularyChoreArtwork term={visual.term} />
   if (visual?.type === 'color-swatch') return <VocabularyColorSwatch color={visual.color} variant={visual.variant} />
   if (visual?.type === 'body-motion') return <VocabularyBodyMotion term={visual.term} practice={practice} japanese={japanese} still={still} />
   if (visual?.type === 'vector-svg') return <VocabVectorArt lesson={visual.lesson} term={visual.term} still={still} />
@@ -253,30 +250,22 @@ function VocabCard({ entry, topic, lang, override, usageTable }) {
     ? null
     : (topic === 3 ? timeStudySceneNote(term, lang) || timeStudyNote(term, lang) : topic === 6 ? vocabularyOpinionNote(term, lang) : null) || vocabularyEditorialNote(term, topic, lang)
   const note = german ? null : localizedNote || (lang === 'en' ? vocabularyStudyNote(sourceNote) : null)
-  const action = extraMeta ? null : vocabularyStudyAction(topic, term)
   const visual = extraMeta?.flag
     ? { type: 'flag', code: extraMeta.flag }
     : extraMeta?.cue
       ? { type: 'number-cue', cue: extraMeta.cue }
-      : action
-        ? null
-        : vocabularyVisual(term, topic)
-  const hasArt = Boolean(action || visual)
+      : vocabularyVisual(term, topic)
+  const hasArt = Boolean(visual)
   const ja = lang === 'ja'
-  const actionGloss = action ? vocabularyStudyActionGloss(term, lang) : null
   const usage = usageTable?.[term] ?? null
 
   if (!usage) {
     return (
       <article className={'vlt-card vsc-card ' + (hasArt ? 'vlt-image-card' : 'vlt-text-card')} data-study-term={term}>
-        {action
-          ? <VocabularyActionCardArt term={term} topic={topic} />
-          : visual && <span className="vlt-visual"><Visual visual={visual} japanese={ja} /></span>}
+        {visual && <span className="vlt-visual"><Visual visual={visual} japanese={ja} /></span>}
         <div className="vlt-card-copy">
           {german ? <GermanHeadword word={german} className="vlt-term" /> : <strong className="vlt-term" lang="en">{term}</strong>}
-          {actionGloss && !german
-            ? <span className="vlt-meaning" lang={lang}>{actionGloss}</span>
-            : <Gloss term={term} topic={topic} lang={lang} override={override} element="span" />}
+          <Gloss term={term} topic={topic} lang={lang} override={override} element="span" />
           {note && <span className="vlt-source-note" lang={localizedNote ? lang : 'en'}>{note}</span>}
         </div>
         <StudyAudio term={term} topic={topic} lang={lang} />
@@ -314,14 +303,10 @@ function VocabCard({ entry, topic, lang, override, usageTable }) {
     >
       <div className="vsc-flip-inner">
         <div className="vsc-face vsc-face-front" aria-hidden={flipped || undefined}>
-          {action
-            ? <VocabularyActionCardArt term={term} topic={topic} />
-            : visual && <span className="vlt-visual"><Visual visual={visual} japanese={ja} /></span>}
+          {visual && <span className="vlt-visual"><Visual visual={visual} japanese={ja} /></span>}
           <div className="vlt-card-copy">
             {german ? <GermanHeadword word={german} className="vlt-term" /> : <strong className="vlt-term" lang="en">{term}</strong>}
-            {actionGloss && !german
-              ? <span className="vlt-meaning" lang={lang}>{actionGloss}</span>
-              : <Gloss term={term} topic={topic} lang={lang} override={override} element="span" />}
+            <Gloss term={term} topic={topic} lang={lang} override={override} element="span" />
             {note && <span className="vlt-source-note" lang={localizedNote ? lang : 'en'}>{note}</span>}
           </div>
           <span className="vsc-flip-hint" aria-hidden="true"><FlipGlyph /></span>
