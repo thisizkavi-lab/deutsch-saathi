@@ -290,8 +290,10 @@ export function GoetheQuestionBlock({
               <span className="gp-evidence-chip" lang="de">„{q.evidence}“</span>
             )}
           </div>
-          {q.decodeNote && (
-            <p className="gp-decode-note">{ne ? q.decodeNote.ne : q.decodeNote.en}</p>
+          {(q.decodeNote || q.explain) && (
+            <p className="gp-decode-note">
+              {ne ? (q.decodeNote || q.explain).ne : (q.decodeNote || q.explain).en}
+            </p>
           )}
         </div>
       )}

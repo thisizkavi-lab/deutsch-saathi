@@ -55,6 +55,7 @@ const LEVELS_RAW = opt('levels', 'all').toLowerCase()
 const INCLUDE_WT = !flag('no-walkthroughs')
 const RPM = Math.max(1, Number(opt('rpm', 22)))
 const CONCURRENCY = Math.max(1, Number(opt('concurrency', 6)))
+const BITRATE = opt('bitrate', '32k')
 const LIMIT = Number(opt('limit', Infinity))
 
 const envFile = path.join(ROOT, '.env')
@@ -115,8 +116,8 @@ const clipPath = (voice, text) => {
   return `clips/${h.slice(0, 2)}/${h.slice(2, 26)}-${h.slice(26, 38)}.mp3`
 }
 
-// Priority order: B1 first (visa exam), A2 second (current bridge), then A1, B2, C1, C2
-const PRIORITY_LEVELS = ['b1', 'a2', 'a1', 'b2', 'c1', 'c2']
+// Priority order: B2 first (primary target exam), B1 & A2 next, then A1, C1, C2
+const PRIORITY_LEVELS = ['b2', 'b1', 'a2', 'a1', 'c1', 'c2']
 const selectedLevels =
   LEVELS_RAW === 'all'
     ? PRIORITY_LEVELS
@@ -316,6 +317,7 @@ function noteSuccess() {
 let totalInputTokens = 0
 let totalAudioTokens = 0
 let apiCalls = 0
+let rateLimits429 = 0
 
 async function callGeminiTts(voice, text, stylePrompt, attempt = 1) {
   await acquireSlot()
@@ -362,7 +364,10 @@ async function callGeminiTts(voice, text, stylePrompt, attempt = 1) {
     return callGeminiTts(voice, text, stylePrompt, attempt + 1)
   }
   if ((res.status === 429 || res.status >= 500) && attempt <= 8) {
-    if (res.status === 429) noteRateLimit()
+    if (res.status === 429) {
+      rateLimits429 += 1
+      noteRateLimit()
+    }
     const backoff = Math.min(35_000, 2000 * 2 ** Math.min(attempt, 4)) + Math.random() * 1200
     await new Promise((r) => setTimeout(r, backoff))
     return callGeminiTts(voice, text, stylePrompt, attempt + 1)
@@ -408,7 +413,7 @@ async function encodeSlice(srcWav, destMp3, startSec = null, endSec = null) {
   const ffArgs = ['-y', '-v', 'error']
   if (startSec !== null) ffArgs.push('-ss', startSec.toFixed(3))
   if (endSec !== null) ffArgs.push('-to', endSec.toFixed(3))
-  ffArgs.push('-i', srcWav, '-codec:a', 'libmp3lame', '-b:a', '64k', '-ar', '24000', '-ac', '1', '-f', 'mp3', tmpMp3)
+  ffArgs.push('-i', srcWav, '-codec:a', 'libmp3lame', '-b:a', BITRATE, '-ar', '24000', '-ac', '1', '-f', 'mp3', tmpMp3)
   try {
     await execFileAsync('ffmpeg', ffArgs)
     const dur = await probeDuration(tmpMp3)
@@ -473,6 +478,83 @@ async function synthSingle(job, attempt = 1) {
   }
 }
 
+function findProportionalSplit(batch, internal, leading, trailing, totalDur) {
+  const needGaps = batch.length - 1
+  if (needGaps <= 0) return null
+  const cands = internal.filter((sl) => sl.dur >= 0.62).sort((a, b) => a.start - b.start)
+  if (cands.length < needGaps || cands.length > 40) return null
+
+  const speechStart = leading.length ? Math.max(...leading.map((sl) => sl.end)) : 0
+  const speechEnd = trailing.length ? Math.min(...trailing.map((sl) => sl.start)) : totalDur
+  const chars = batch.map((j) => Math.max(8, j.text.length))
+  const totalChars = chars.reduce((a, b) => a + b, 0)
+
+  // Recursively search N-1 boundary silences with tight proportional speaking-rate pruning
+  let bestScore = -1
+  let bestSpans = null
+  const chosen = []
+
+  // Estimate active speech duration (excluding candidate boundary gaps)
+  const roughTotalSpan = Math.max(1, speechEnd - speechStart)
+
+  function dfs(itemIdx, candIdx, prevEnd, gapSum) {
+    if (itemIdx === needGaps) {
+      const lastDur = speechEnd - prevEnd
+      if (!durationPlausible(batch[itemIdx].text, lastDur)) return
+      const segDurs = []
+      let cur = speechStart
+      for (const sl of chosen) {
+        segDurs.push(sl.start - cur)
+        cur = sl.end
+      }
+      segDurs.push(speechEnd - cur)
+
+      const activeDur = segDurs.reduce((a, b) => a + b, 0)
+      const avgCps = totalChars / Math.max(0.5, activeDur)
+      let ratePenalty = 0
+      for (let i = 0; i < batch.length; i += 1) {
+        const cps = chars[i] / Math.max(0.2, segDurs[i])
+        const ratio = cps / avgCps
+        const tol = chars[i] < 45 ? 0.48 : 0.30
+        if (Math.abs(ratio - 1) > tol) return
+        ratePenalty += Math.abs(ratio - 1)
+      }
+      const score = gapSum - ratePenalty * 0.8
+      if (score > bestScore) {
+        bestScore = score
+        bestSpans = []
+        let c = speechStart
+        for (const sl of chosen) {
+          bestSpans.push({ start: c, end: sl.start, dur: sl.start - c })
+          c = sl.end
+        }
+        bestSpans.push({ start: c, end: speechEnd, dur: speechEnd - c })
+      }
+      return
+    }
+
+    const remainGaps = needGaps - itemIdx
+    const maxCand = cands.length - remainGaps
+    const minItemDur = Math.max(0.25, batch[itemIdx].text.split(/\s+/).length * 0.13, chars[itemIdx] / 28)
+    const maxItemDur = Math.max(5.0, chars[itemIdx] / 5.2 + 3.5)
+
+    for (let i = candIdx; i <= maxCand; i += 1) {
+      const sl = cands[i]
+      const segDur = sl.start - prevEnd
+      if (segDur < minItemDur) continue
+      if (segDur > maxItemDur) break
+      if (speechEnd - sl.end < remainGaps * 0.25) break
+      if (segDur > roughTotalSpan * 0.92) break
+      chosen.push(sl)
+      dfs(itemIdx + 1, i + 1, sl.end, gapSum + sl.dur)
+      chosen.pop()
+    }
+  }
+
+  dfs(0, 0, speechStart, 0)
+  return bestSpans
+}
+
 async function trySynthBatch(batch) {
   const { voice, style } = batch[0]
   const sep = ' <long pause> <long pause> <long pause> <long pause> '
@@ -514,6 +596,11 @@ async function trySynthBatch(batch) {
       }
     }
 
+    // Strategy 3: exact proportional speaking-rate DP matcher across all >=0.62s silences
+    if (!matched && internal.length >= needGaps) {
+      matched = findProportionalSplit(batch, internal, leading, trailing, totalDur)
+    }
+
     if (!matched) return false
 
     for (let i = 0; i < batch.length; i += 1) {
@@ -542,7 +629,7 @@ function buildBatches(items) {
   const singleTasks = []
   const groups = new Map()
   for (const j of items) {
-    if (j.text.length > 420) {
+    if (j.text.length > 560) {
       singleTasks.push([j])
       continue
     }
@@ -553,8 +640,8 @@ function buildBatches(items) {
   }
   for (const [key, list] of groups.entries()) {
     const kind = key.split('|')[3]
-    const maxItems = kind === 'multi' ? 4 : 10
-    const maxChars = kind === 'multi' ? 780 : 900
+    const maxItems = kind === 'multi' ? 6 : 10
+    const maxChars = kind === 'multi' ? 1650 : 1400
     let cur = []
     let curChars = 0
     for (const j of list) {
@@ -590,7 +677,7 @@ function logProgress() {
   const etaMin = rate > 0 ? (remaining / rate / 60).toFixed(1) : '?'
   const estUsd = ((totalInputTokens * 0.5 + totalAudioTokens * 9.0) / 1_000_000).toFixed(2)
   console.log(
-    `[${clipsDone}/${totalClipsTarget}] failed=${clipsFailed} calls=${apiCalls} batches=${batchHits} splits=${batchSplits} · ${rate.toFixed(1)} clips/s · ETA ${etaMin}m · ~$${estUsd}`,
+    `[${clipsDone}/${totalClipsTarget}] failed=${clipsFailed} calls=${apiCalls} 429s=${rateLimits429} batches=${batchHits} splits=${batchSplits} · ${rate.toFixed(1)} clips/s · ETA ${etaMin}m · ~$${estUsd}`,
   )
 }
 

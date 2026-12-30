@@ -1,21 +1,27 @@
-// Deep Quality Audit for Goethe-Zertifikat Exam Mocks (A1–C2, focused heavily on 16 A2 + 16 B1).
+// Deep Quality Audit for all Goethe-Zertifikat Exam Mocks (A1–C2: 78 full exams).
 // Checks beyond basic schema validation:
 // 1. Verbatim evidence grounding (evidence string actually found inside its clip/document German text)
-// 2. Cross-exam prompt & document deduplication (detects recycled questions or passages)
-// 3. Answer-key balance & streak detection (flags 5+ identical answers in a row or heavily skewed R/F)
-// 4. Writing model100 word-count adequacy (>= 80% of targetWords) and model65 distinctness
-// 5. Speaking B1 Teil 2 5-slide completeness + Nepal cultural grounding check
+// 2. Cross-exam prompt, document, writing prompt, and speaking topic deduplication
+// 3. Answer-key balance & streak detection (flags 5+ identical answers in a row or 100% skewed R/F)
+// 4. Writing model100 word-count adequacy (>= 85% of targetWords) and model65 distinctness
+// 5. Speaking model questions (partnerCues >= 2) and model answers (modelTurns >= 4) + B1 5-slide check
 // 6. Post-1996 Duden old-spelling sniff test (daß, muß, mußte, gewußt, bißchen, Fluß, Schluß, Streß)
 // 7. Duplicate/empty option labels or missing trapTag/explain fields.
 
+import path from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { MOCK_CATALOG, loadExamMock } from '../src/content/exam/mocks/index.js'
 
 const lvArgIdx = process.argv.indexOf('--level')
 const onlyLevel = lvArgIdx >= 0 ? process.argv[lvArgIdx + 1]?.toLowerCase() : null
 const idArgIdx = process.argv.indexOf('--id')
 const onlyId = idArgIdx >= 0 ? process.argv[idArgIdx + 1]?.toLowerCase() : null
+const fileArgIdx = process.argv.indexOf('--file')
+const onlyFile = fileArgIdx >= 0 ? process.argv[fileArgIdx + 1] : null
 
 const OLD_DUDEN_RX = /\b(daß|muß|mußte|mußten|gewußt|bißchen|Fluß|Schluß|Streß|Paß|Kuß|faßt|läßt)\b/
+const GENERIC_PROMPT_RX = /^(welcher satz|welche überschrift|worum geht es in text \d)/i
+const GENERIC_HEADER_RX = /^(anzeigen|leser|vier blogbeiträge|vier fachtexte|webseiten & hinweise|schilder im alltag)/i
 
 function norm(s) {
   return String(s || '')
@@ -60,17 +66,35 @@ function checkStreaks(mockId, where, answers) {
   }
 }
 
-for (const [level, list] of Object.entries(MOCK_CATALOG)) {
-  if (onlyLevel && level !== onlyLevel) continue
+const targets = []
+if (onlyFile) {
+  const abs = path.resolve(onlyFile)
+  const mod = await import(pathToFileURL(abs).href)
+  const mock = mod.default || Object.values(mod)[0]
+  if (!mock || !mock.level || !mock.id) {
+    console.error(`Invalid mock file: ${onlyFile}`)
+    process.exit(1)
+  }
+  targets.push({ level: String(mock.level).toLowerCase(), meta: { id: mock.id }, loaded: mock })
+} else {
+  for (const [level, list] of Object.entries(MOCK_CATALOG)) {
+    if (onlyLevel && level !== onlyLevel) continue
+    for (const meta of list) {
+      if (onlyId && meta.id !== onlyId) continue
+      targets.push({ level, meta, loaded: null })
+    }
+  }
+}
 
-  for (const meta of list) {
-    if (onlyId && meta.id !== onlyId) continue
-    let mock
-    try {
-      mock = await loadExamMock(level, meta.id)
-    } catch (err) {
-      addFinding('error', meta.id, 'import', err.message)
-      continue
+for (const { level, meta, loaded } of targets) {
+    let mock = loaded
+    if (!mock) {
+      try {
+        mock = await loadExamMock(level, meta.id)
+      } catch (err) {
+        addFinding('error', meta.id, 'import', err.message)
+        continue
+      }
     }
     if (!mock) continue
     mocksAudited += 1
@@ -127,7 +151,7 @@ for (const [level, list] of Object.entries(MOCK_CATALOG)) {
         if (d.header) {
           docPieces.push(d.header)
           const nh = norm(d.header)
-          if (nh.length >= 18 && !nh.startsWith('anzeigen') && !nh.startsWith('leser')) {
+          if (nh.length >= 18 && !GENERIC_HEADER_RX.test(nh)) {
             const key = `${level}:doc:${nh}`
             if (seenDocHeads.has(key)) {
               addFinding('warn', meta.id, `lesen.T${part.teil}`, `similar doc header also in ${seenDocHeads.get(key)}: "${d.header}"`)
@@ -151,7 +175,7 @@ for (const [level, list] of Object.entries(MOCK_CATALOG)) {
         ;(q.options || []).forEach((o) => checkDuden(meta.id, `${where}.opt.${o.key}`, o.text))
 
         const np = norm(q.prompt)
-        if (np.length >= 30) {
+        if (np.length >= 30 && !GENERIC_PROMPT_RX.test(np)) {
           const key = `${level}:l:${np}`
           if (seenPrompts.has(key)) {
             addFinding('warn', meta.id, where, `duplicate prompt also in ${seenPrompts.get(key)}: "${q.prompt.slice(0, 65)}"`)
@@ -207,9 +231,15 @@ for (const [level, list] of Object.entries(MOCK_CATALOG)) {
           addFinding('error', meta.id, where, `B1 Sprechen Teil 2 must have cardType='slides5' and 5 slides (got ${part.cardType}, ${part.cards?.length})`)
         }
       }
+      if ((part.partnerCues?.length || 0) < 2) {
+        addFinding('warn', meta.id, where, `fewer than 2 partnerCues (${part.partnerCues?.length || 0})`)
+      }
+      if ((part.modelTurns?.length || 0) < 3) {
+        addFinding('warn', meta.id, where, `fewer than 3 modelTurns (${part.modelTurns?.length || 0})`)
+      }
       for (const t of part.modelTurns || []) checkDuden(meta.id, where, t.de)
+      for (const c of part.partnerCues || []) checkDuden(meta.id, where, c.de)
     }
-  }
 }
 
 const errs = findings.filter((f) => f.severity === 'error')

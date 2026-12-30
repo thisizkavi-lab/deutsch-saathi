@@ -75,7 +75,7 @@ export const EXAM_LEVELS = [
     code: 'A2',
     name: 'Goethe-Zertifikat A2',
     subtitle: 'Adults (16+)',
-    tagline: { en: 'Elementary course + 16 full timed A2 mock exams', ne: 'आधारभूत कोर्स र १६ वटा पूरा A2 नमुना परीक्षाहरू' },
+    tagline: { en: 'Elementary course + 20 full timed A2 mock exams', ne: 'आधारभूत कोर्स र २० वटा पूरा A2 नमुना परीक्षाहरू' },
     tone: 'mint',
     modular: false,
     passRule: {
@@ -84,7 +84,7 @@ export const EXAM_LEVELS = [
     },
     totalMinutes: '~105 min',
     textbookSources: 'Begegnungen A2+ (3. Aufl. 2021) · A-Grammatik',
-    mockCount: 16,
+    mockCount: 20,
     skills: {
       hoeren: {
         minutes: '30 min',
@@ -143,10 +143,10 @@ export const EXAM_LEVELS = [
     id: 'b1',
     code: 'B1',
     name: 'Goethe-Zertifikat B1',
-    subtitle: 'Joint Goethe / ÖSD · Primary Target',
-    tagline: { en: 'Full B1 course + 16 full timed B1 mock exams (Germany visa target)', ne: 'पूरा B1 कोर्स र १६ वटा पूरा B1 नमुना परीक्षाहरू (जर्मनी लक्ष्य)' },
+    subtitle: 'Joint Goethe / ÖSD · Bridge to B2',
+    tagline: { en: 'Full B1 course + 20 full timed B1 mock exams', ne: 'पूरा B1 कोर्स र २० वटा पूरा B1 नमुना परीक्षाहरू' },
     tone: 'peach',
-    badge: { en: 'Main goal', ne: 'मुख्य लक्ष्य' },
+    badge: { en: 'B2 step', ne: 'B2 तयारी' },
     modular: true,
     passRule: {
       en: 'Modular exam: 4 independent modules, each scored out of 100. Need 60 / 100 per module; any failed module can be retaken individually.',
@@ -154,7 +154,7 @@ export const EXAM_LEVELS = [
     },
     totalMinutes: '~180 min',
     textbookSources: 'Begegnungen B1+ (3. Aufl. 2021) · B-Grammatik · Goethe B1 Wortliste',
-    mockCount: 16,
+    mockCount: 20,
     skills: {
       hoeren: {
         minutes: '~40 min',
@@ -215,10 +215,10 @@ export const EXAM_LEVELS = [
     id: 'b2',
     code: 'B2',
     name: 'Goethe-Zertifikat B2',
-    subtitle: '2025 Format · Safety Cushion',
-    tagline: { en: 'Upper-intermediate course + 4 full timed B2 mock exams (makes B1 feel easy)', ne: 'उच्च-मध्यम कोर्स र ४ वटा पूरा B2 नमुना परीक्षा (B1 सहज पासका लागि)' },
+    subtitle: '2025 Format · Primary Target',
+    tagline: { en: 'Upper-intermediate course + 30 full timed B2 mock exams (target exam)', ne: 'उच्च-मध्यम कोर्स र ३० वटा पूरा B2 नमुना परीक्षाहरू (मुख्य लक्ष्य)' },
     tone: 'yellow',
-    badge: { en: 'B1 cushion', ne: 'B1 सुरक्षा' },
+    badge: { en: 'Main goal', ne: 'मुख्य लक्ष्य' },
     modular: true,
     passRule: {
       en: 'Modular exam (2025 format): 4 independent modules, 60 / 100 needed per module.',
@@ -226,7 +226,7 @@ export const EXAM_LEVELS = [
     },
     totalMinutes: '~195 min',
     textbookSources: 'Erkundungen B2 · B-Grammatik (2024)',
-    mockCount: 4,
+    mockCount: 30,
     skills: {
       hoeren: {
         minutes: '~40 min',

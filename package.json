@@ -9,7 +9,7 @@
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
     "validate": "node scripts/validate-content.mjs",
-    "test": "node scripts/validate-content.mjs && node scripts/compile-course.mjs && node scripts/validate-social-fluency.mjs --strict-style && node scripts/validate-german-grammar.mjs --strict-style && node scripts/validate-german-vocabulary.mjs --strict-style && node scripts/validate-exam-content.mjs --strict-style && node scripts/validate-exam-shadowing.mjs --strict-style",
+    "test": "node scripts/validate-content.mjs && node scripts/compile-course.mjs && node scripts/validate-social-fluency.mjs --strict-style && node scripts/validate-german-grammar.mjs --strict-style && node scripts/validate-german-vocabulary.mjs --strict-style && node scripts/validate-exam-content.mjs --strict-style && node scripts/validate-exam-shadowing.mjs --strict-style && node scripts/validate-exam-mocks.mjs && node scripts/qa-exam-mocks.mjs",
     "audio": "node scripts/generate-audio.mjs",
     "ingest": "node scripts/ingest-textbook.mjs",
     "predev": "node scripts/compile-course.mjs",

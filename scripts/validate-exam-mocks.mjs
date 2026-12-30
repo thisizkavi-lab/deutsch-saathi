@@ -3,6 +3,8 @@
 // sequential numbering 1..N, exact 1x/2x audio play rules, B1 Lesen Teil 3 "0" no-match trap,
 // verbatim ordered marks, plain EN, natural Kathmandu NE, and zero Asha/Gurung/Devanagari leaks.
 
+import path from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { MOCK_CATALOG, loadExamMock } from '../src/content/exam/mocks/index.js'
 
 const OFFICIAL_COUNTS = {
@@ -59,6 +61,8 @@ const idArgIdx = process.argv.indexOf('--id')
 const onlyId = idArgIdx >= 0 ? process.argv[idArgIdx + 1]?.toLowerCase() : null
 const lvArgIdx = process.argv.indexOf('--level')
 const onlyLevel = lvArgIdx >= 0 ? process.argv[lvArgIdx + 1]?.toLowerCase() : null
+const fileArgIdx = process.argv.indexOf('--file')
+const onlyFile = fileArgIdx >= 0 ? process.argv[fileArgIdx + 1] : null
 
 const errors = []
 let mocksChecked = 0
@@ -138,24 +142,46 @@ function validateQuestion(where, q, expectedNum) {
   if (q.evidence) checkGerman(`${where}.evidence`, q.evidence)
 }
 
-for (const [level, list] of Object.entries(MOCK_CATALOG)) {
-  if (onlyLevel && level !== onlyLevel) continue
-  const spec = OFFICIAL_COUNTS[level]
+const targets = []
+if (onlyFile) {
+  const abs = path.resolve(onlyFile)
+  const mod = await import(pathToFileURL(abs).href)
+  const mock = mod.default || Object.values(mod)[0]
+  if (!mock || !mock.level || !mock.id) {
+    console.error(`Invalid mock file: ${onlyFile}`)
+    process.exit(1)
+  }
+  targets.push({ level: String(mock.level).toLowerCase(), meta: { id: mock.id }, loaded: mock })
+} else {
+  for (const [level, list] of Object.entries(MOCK_CATALOG)) {
+    if (onlyLevel && level !== onlyLevel) continue
+    for (const meta of list) {
+      if (onlyId && meta.id !== onlyId) continue
+      targets.push({ level, meta, loaded: null })
+    }
+  }
+}
 
-  for (const meta of list) {
-    if (onlyId && meta.id !== onlyId) continue
-    let mock
+for (const { level, meta, loaded } of targets) {
+  const spec = OFFICIAL_COUNTS[level]
+  if (!spec) {
+    errors.push(`${meta.id}: unknown level "${level}"`)
+    continue
+  }
+  let mock = loaded
+  if (!mock) {
     try {
       mock = await loadExamMock(level, meta.id)
     } catch (err) {
       errors.push(`${meta.id}: failed to import (${err.message})`)
       continue
     }
-    if (!mock) {
-      errors.push(`${meta.id}: missing default/named export`)
-      continue
-    }
-    mocksChecked += 1
+  }
+  if (!mock) {
+    errors.push(`${meta.id}: missing default/named export`)
+    continue
+  }
+  mocksChecked += 1
 
     // 1. HÖREN
     const h = mock.hoeren
@@ -298,7 +324,6 @@ for (const [level, list] of Object.entries(MOCK_CATALOG)) {
         }
       })
     }
-  }
 }
 
 console.log(`Validated ${mocksChecked} full Goethe exams: ${totalHItems} Hören · ${totalLItems} Lesen · ${totalWTasks} Schreiben · ${totalSParts} Sprechen · Errors: ${errors.length}`)
